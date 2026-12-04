@@ -57,7 +57,7 @@ public class ButtonMap implements IButtonMap
                  UserInputDevice.Driver,
                  AnalogAxis.XBONE_LSX,
                  EnumSet.of(OperationContext.Forklift),
-                 ElectronicsConstants.INVERT_XBONE_RIGHT_X_AXIS,
+                 ElectronicsConstants.INVERT_XBONE_LEFT_X_AXIS,
                  0.1),
                  
              new AnalogOperationDescription(
