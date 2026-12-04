@@ -1,4 +1,5 @@
 package frc.robot;
+import frc.robot.mechanisms.ForkliftMechanism;
 
 import java.io.IOException;
 import java.util.*;
@@ -13,7 +14,7 @@ public class SettingsManager
     public static List<IMechanism> getActiveMechanisms(Injector injector)
     {
         List<IMechanism> mechanismList = new ArrayList<IMechanism>();
-        // mechanismList.add(injector.getInstance(SomeMechanism.class));
+        mechanismList.add(injector.getInstance(ForkliftMechanism.class));
         return mechanismList;
     }
 

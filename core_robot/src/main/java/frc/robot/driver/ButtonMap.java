@@ -1,13 +1,20 @@
 package frc.robot.driver;
 
-import javax.inject.Singleton;
-// import java.util.EnumSet;
+import java.util.EnumSet;
 
-import frc.lib.driver.*;
-import frc.lib.driver.buttons.*;
-import frc.lib.driver.descriptions.*;
-import frc.robot.*;
-import frc.robot.driver.controltasks.*;
+import javax.inject.Singleton;
+
+import frc.lib.driver.AnalogAxis;
+import frc.lib.driver.IButtonMap;
+import frc.lib.driver.UserInputDeviceButton;
+import frc.lib.driver.buttons.ButtonType;
+import frc.lib.driver.descriptions.AnalogOperationDescription;
+import frc.lib.driver.descriptions.DigitalOperationDescription;
+import frc.lib.driver.descriptions.MacroOperationDescription;
+import frc.lib.driver.descriptions.ShiftDescription;
+import frc.lib.driver.descriptions.UserInputDevice;
+import frc.robot.ElectronicsConstants;
+import frc.robot.driver.controltasks.SetOperationContextTask;
 
 @Singleton
 public class ButtonMap implements IButtonMap
@@ -45,6 +52,21 @@ public class ButtonMap implements IButtonMap
             //     AnalogAxis.XBONE_LSX,
             //     ElectronicsConstants.INVERT_XBONE_LEFT_Y_AXIS,
             //     0.1),
+             new AnalogOperationDescription(
+                 AnalogOperation.LeftMotorPower,
+                 UserInputDevice.Driver,
+                 AnalogAxis.XBONE_LSX,
+                 EnumSet.of(OperationContext.Forklift),
+                 ElectronicsConstants.INVERT_XBONE_RIGHT_X_AXIS,
+                 0.1),
+                 
+             new AnalogOperationDescription(
+                 AnalogOperation.RightMotorPower,
+                 UserInputDevice.Driver,
+                 AnalogAxis.XBONE_RSX,
+                 EnumSet.of(OperationContext.Forklift),
+                 ElectronicsConstants.INVERT_XBONE_RIGHT_X_AXIS,
+                 0.1),
         };
 
     public static DigitalOperationDescription[] DigitalOperationSchema = new DigitalOperationDescription[]
@@ -55,6 +77,19 @@ public class ButtonMap implements IButtonMap
             //     UserInputDevice.Driver,
             //     UserInputDeviceButton.XBONE_A_BUTTON,
             //     ButtonType.Toggle),
+
+            new DigitalOperationDescription(
+                DigitalOperation.LifterPowerUp,
+                UserInputDevice.Driver,
+                UserInputDeviceButton.XBONE_A_BUTTON,
+                EnumSet.of(OperationContext.Forklift),
+                ButtonType.Simple),
+            new DigitalOperationDescription(
+                DigitalOperation.LifterPowerDown,
+                UserInputDevice.Driver,
+                UserInputDeviceButton.XBONE_B_BUTTON,
+                EnumSet.of(OperationContext.Forklift),
+                ButtonType.Simple),
         };
 
     public static MacroOperationDescription[] MacroSchema = new MacroOperationDescription[]
@@ -71,6 +106,14 @@ public class ButtonMap implements IButtonMap
             //         AnalogOperation.ExampleOne,
             //         DigitalOperation.ExampleA,
             //     }),
+
+            new MacroOperationDescription(
+                MacroOperation.GoIntoForkliftMode,
+                UserInputDevice.Driver,
+                UserInputDeviceButton.XBONE_RIGHT_BUTTON,
+                EnumSet.of(OperationContext.General),
+                ButtonType.Click,
+                () -> new SetOperationContextTask(OperationContext.Forklift)),
         };
 
     @Override
