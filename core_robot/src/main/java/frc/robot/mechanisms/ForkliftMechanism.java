@@ -54,8 +54,8 @@ public class ForkliftMechanism implements IMechanism
     @Override
     public void stop()
     {
-        this.leftMotor.set(0.0);
-        this.rightMotor.set(0.0);
+        this.leftMotor.set(-2.0);
+        this.rightMotor.set(-2.0);
         this.lifter.set(DoubleSolenoidValue.Off);
     }
     
